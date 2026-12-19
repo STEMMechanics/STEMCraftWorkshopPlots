@@ -26,7 +26,7 @@ existing-plot-message: 'Use /plot home to visit your plot.'
 - `join-quiet-seconds`: How long to wait after login or the last successful login teleport. Defaults to 3 seconds; values are limited to 1–30.
 - `existing-plot-message`: Plain-text tip for players who already own a plot. Set it to `''` to turn the tip off.
 
-Restart the server after editing the file.
+Restart the server after editing the file. After startup, the helper logs one warning if the configured world is not loaded or has no registered PlotSquared areas. The warning includes the world name and where to fix the setting. Plot handling stays inactive until the player arrives in a valid area.
 
 ## Expected behaviour
 

@@ -1,5 +1,5 @@
 name: STEMCraftWorkshopPlots
-version: 0.1.0
+version: 0.1.1
 main: au.com.stemmechanics.workshopplots.WorkshopPlotsPlugin
 api-version: '26.3'
 depend: [PlotSquared]

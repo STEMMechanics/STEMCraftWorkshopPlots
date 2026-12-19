@@ -1,5 +1,6 @@
 package au.com.stemmechanics.workshopplots;
 
+import com.plotsquared.core.PlotSquared;
 import com.plotsquared.core.player.PlotPlayer;
 import java.util.HashMap;
 import java.util.Map;
@@ -15,6 +16,7 @@ import org.bukkit.event.Listener;
 import org.bukkit.event.player.PlayerJoinEvent;
 import org.bukkit.event.player.PlayerQuitEvent;
 import org.bukkit.event.player.PlayerTeleportEvent;
+import org.bukkit.event.server.ServerLoadEvent;
 import org.bukkit.plugin.java.JavaPlugin;
 import org.bukkit.scheduler.BukkitTask;
 
@@ -32,7 +34,7 @@ public final class WorkshopPlotsPlugin extends JavaPlugin implements Listener {
         saveDefaultConfig();
         world = getConfig().getString("world", "world").trim();
         if (world.isEmpty()) {
-            getLogger().severe("Configure a non-empty PlotSquared world name.");
+            getLogger().severe("Set 'world' in plugins/STEMCraftWorkshopPlots/config.yml to a non-empty PlotSquared world name.");
             getServer().getPluginManager().disablePlugin(this);
             return;
         }
@@ -46,6 +48,14 @@ public final class WorkshopPlotsPlugin extends JavaPlugin implements Listener {
             tasks.values().forEach(BukkitTask::cancel);
             tasks.clear();
         }
+    }
+
+    @EventHandler(priority = EventPriority.MONITOR)
+    public void onServerLoad(ServerLoadEvent event) {
+        // Validate after world and plugin startup, not during onEnable.
+        WorldConfiguration.warning(world, getServer().getWorld(world) != null,
+            () -> PlotSquared.get().getPlotAreaManager().hasPlotArea(world))
+            .ifPresent(getLogger()::warning);
     }
 
     @EventHandler(priority = EventPriority.LOWEST)
