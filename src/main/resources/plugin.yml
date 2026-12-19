@@ -1,0 +1,10 @@
+name: STEMCraftWorkshopPlots
+version: 0.1.0
+main: au.com.stemmechanics.workshopplots.WorkshopPlotsPlugin
+api-version: '26.3'
+depend: [PlotSquared]
+description: Allocate first-time workshop plots after joining or teleporting.
+permissions:
+  stemcraftworkshopplots.bypass:
+    description: Do not automatically allocate a plot or show the plot home tip.
+    default: op

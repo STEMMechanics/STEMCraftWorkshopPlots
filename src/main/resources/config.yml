@@ -1,0 +1,6 @@
+# Must already be a PlotSquared world. This plugin never generates or resets worlds.
+world: world
+# The grace period restarts after each non-cancelled teleport during login.
+join-quiet-seconds: 3
+# Empty text disables the tip.
+existing-plot-message: 'Use /plot home to visit your plot.'
