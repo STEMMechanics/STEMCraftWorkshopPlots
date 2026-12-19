@@ -6,8 +6,27 @@ A small companion plugin targeting Paper 26.3 and PlotSquared 7.6.1. It does not
 
 1. With Java 25 and Gradle, run `gradle clean build`. The plugin JAR is in `build/libs/`.
 2. Install PlotSquared and its supported WorldEdit or FAWE dependency. Configure the creative workshop world as a full PlotSquared world. On a fresh server that can be the default world named `world`; do not point the helper at the hub.
-3. Install the helper JAR. Its `config.yml` defaults to `world`, a three-second join settle window, and the `/plot home` tip for existing plot owners. Leave the message blank to hide it. Restart after edits.
+3. Put the [helper JAR](https://github.com/STEMMechanics/STEMCraftWorkshopPlots/releases/latest) in `plugins/` and start the server. See [Configuration](#configuration) if your plot world is not named `world`.
 4. Give ordinary workshop players PlotSquared's `plots.auto`, `plots.plot.1` and `plots.home` permissions in the workshop context. The helper runs PlotSquared's auto command as the player and does not grant operator access. Operators bypass the helper by default; test with a non-op account. Keep PlotSquared's own login-to-plot option off so existing owners are not moved by PlotSquared on login.
+
+## Configuration
+
+On the first successful startup, the plugin creates `plugins/STEMCraftWorkshopPlots/config.yml` if it does not already exist. You do not need to create a file yourself. An existing file is kept.
+
+```yaml
+# Must already be a PlotSquared world. This plugin never generates or resets worlds.
+world: world
+# The grace period restarts after each non-cancelled teleport during login.
+join-quiet-seconds: 3
+# Empty text disables the tip.
+existing-plot-message: 'Use /plot home to visit your plot.'
+```
+
+- `world`: The exact name of the existing PlotSquared world. Keep `world` if that is already your plot world; otherwise change it. The helper does not turn a normal world into a plot world. Players must arrive inside a PlotSquared area in the configured world.
+- `join-quiet-seconds`: How long to wait after login or the last successful login teleport. Defaults to 3 seconds; values are limited to 1–30.
+- `existing-plot-message`: Plain-text tip for players who already own a plot. Set it to `''` to turn the tip off.
+
+Restart the server after editing the file.
 
 ## Expected behaviour
 
