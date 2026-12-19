@@ -1,11 +1,11 @@
 # STEMCraft Workshop Plots
 
-A small companion plugin targeting Paper 26.3 and PlotSquared 7.6.1. It does not require or inspect the main STEMCraft plugin. Geyser is only needed for Bedrock connections. The workshop’s GeyserOfflineShim, where used, is a separate plugin and is not a dependency of Workshop Plots.
+A small companion plugin targeting Paper 26.3 and PlotSquared 7.6.1. It does not require or inspect the main STEMCraft plugin.
 
 ## Build and setup
 
 1. With Java 25 and Gradle, run `gradle clean build`. The plugin JAR is in `build/libs/`.
-2. Install PlotSquared and its supported WorldEdit or FAWE dependency. Configure the creative workshop world as a full PlotSquared world. On a fresh Manunda server that can be the default world named `world`; do not point the helper at the hub.
+2. Install PlotSquared and its supported WorldEdit or FAWE dependency. Configure the creative workshop world as a full PlotSquared world. On a fresh server that can be the default world named `world`; do not point the helper at the hub.
 3. Install the helper JAR. Its `config.yml` defaults to `world`, a three-second join settle window, and the `/plot home` tip for existing plot owners. Leave the message blank to hide it. Restart after edits.
 4. Give ordinary workshop players PlotSquared's `plots.auto`, `plots.plot.1` and `plots.home` permissions in the workshop context. The helper runs PlotSquared's auto command as the player and does not grant operator access. Operators bypass the helper by default; test with a non-op account. Keep PlotSquared's own login-to-plot option off so existing owners are not moved by PlotSquared on login.
 
@@ -18,4 +18,4 @@ A small companion plugin targeting Paper 26.3 and PlotSquared 7.6.1. It does not
 
 ## Workshop acceptance checks
 
-On Paper 26.3 with the same Bedrock connection stack and PlotSquared build you will run, use two non-op accounts: fresh login in `world`, return with an existing plot, verify no duplicate claim, log out during the grace period, two successive log-in teleports to a hub, and a later teleport into `world`. Also confirm the two iPads cannot edit each other's plots.
+On Paper 26.3 with the PlotSquared build you plan to run, use two non-op accounts: fresh login in `world`, return with an existing plot, verify no duplicate claim, log out during the grace period, two successive log-in teleports to a hub, and a later teleport into `world`. Also confirm players cannot edit each other's plots.
